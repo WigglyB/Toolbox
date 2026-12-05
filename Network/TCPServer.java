@@ -24,8 +24,9 @@ public class TCPServer implements Closeable,ClientManager {
 
     public void start() {
         running = true;
-        long l;
+        //long l;//dunno why, but it is wonky when not in debug mode, not certain why
         if(Toolbox.DEBUG){
+            long l;
             l=System.nanoTime();
         }
         new Thread(() -> {
@@ -34,6 +35,7 @@ public class TCPServer implements Closeable,ClientManager {
                 
                 while (running) {
                     if(Toolbox.DEBUG){
+                        long l=0;
                         if(System.nanoTime()-l>60000000000L){
                             running=false;
                         }
@@ -53,6 +55,9 @@ public class TCPServer implements Closeable,ClientManager {
                 e.printStackTrace();
             }
         }).start();
+    }
+    public ServerSocket getServerSocket(){
+        return server;
     }
 
     @Override

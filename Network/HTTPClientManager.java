@@ -8,12 +8,12 @@ import java.nio.charset.StandardCharsets;
 
 import toolbox.Toolbox;
 
-public interface HTTPClientManager extends ClientManager {
+public interface HTTPClientManager extends ClientManager{
     public static final String ERROR501="HTTP/1.1 501 Not Implemented\r\n" + //
                 "Content-Type: text/plain; charset=UTF-8\r\n" + //
                 "Content-Length: 39\r\n" + //
                 "\r\n" + //
-                "This HTTP method is not implemented yet.";
+                "ERROR 501: This HTTP method is not implemented yet.";
 
     public static String readHttpRequest(InputStream in) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -29,7 +29,7 @@ public interface HTTPClientManager extends ClientManager {
             
             if (b == -1)
                 throw new EOFException("Connection closed before headers completed.");
-
+            
             out.write(b);
             
             switch (state) {
@@ -88,18 +88,25 @@ public interface HTTPClientManager extends ClientManager {
                     storeClient(c);
                     try{
                         while (c.isOpen()) {
-                            
+                            String request="oops... something didn't work, and it's not your fault";
                             try {
-                                String request=readHttpRequest(c.receiveStream());
+                                request=readHttpRequest(c.receiveStream());
                                 if(request==null){
                                     break;
                                 }
                                 HttpRequest HTTP=HttpRequest.parse(request);
                                 proccessHTTPRequest(HTTP, c);
 
-                            } catch (IOException e) {
-                                
-                                e.printStackTrace();
+                            }catch(HTTPException e){
+                                proccessBadRequest(request, c);
+                            } catch (IOException e1) {
+                                try {
+                                    c.close();
+                                } catch (IOException e) {
+                                    // TODO Auto-generated catch block
+                                    e.printStackTrace();
+                                }
+                                e1.printStackTrace();
                             }
                             
                                 
@@ -265,6 +272,29 @@ public interface HTTPClientManager extends ClientManager {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
+    }
+
+    public default void proccessBadRequest(String request, TCPClient client){
+        System.out.println("bad request from "+client);
+        System.out.println("specifically: "+request);
+        try {
+            if(client!=null){
+                client.sendPacket(generateERROR400(request));
+            }
+        } catch (IOException e) {
+            
+        }
+    }
+    static String generateERROR400(String msg){
+        StringBuilder b=new StringBuilder("HTTP/1.1 400 Bad Request\r\n" + //
+                        "Content-Type: text/plain; charset=UTF-8\r\n" + //
+                        "Connection: close\r\n"); //
+        String msg1="Content-Length:"+(msg.getBytes().length+13)+"\r\n\r\n"+"ERROR 400\r\n\r\n";
+        b.append(msg1);
+        b.append(msg);
+        return b.toString();
+                        
+                        
     }
 
     

@@ -82,7 +82,7 @@ public class CompactBitArray implements Iterable<Boolean>, Byteable, Cloneable{
     }
     public CompactBitArray(long length){
         this.length=length;
-        if((length/64)>Integer.MAX_VALUE){
+        if((length/64L)+1L>Integer.MAX_VALUE){
             throw new ArrayIndexOutOfBoundsException("tried to create CompactBitArray with length greater than possible");
         }
         bits=new long[(int)(length/64)+1];
@@ -99,7 +99,7 @@ public class CompactBitArray implements Iterable<Boolean>, Byteable, Cloneable{
         bits=new long[(values.length/8)+1];
         for(int i=0;i<values.length;i++){
             for(int j=0;j<8;j++){
-                set((i*8)+j, ((values[i]>>j)&1)!=0);
+                set((i*8)+7-j, ((values[i]>>j)&1)!=0);
             }
         }
     }
@@ -163,9 +163,10 @@ public class CompactBitArray implements Iterable<Boolean>, Byteable, Cloneable{
             }
         }else{
             for(int i=0;i<B.length;i++){
-                B[i]=(byte)((bits[i/8]>>(8*(i%8)))&0xFF);
+                B[(B.length-1)-i]=(byte)((bits[i/8]>>(8*(i%8)))&0xFF);
             }
         }
+        
         return B;
     }
     

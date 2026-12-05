@@ -23,3 +23,16 @@
     added ClientManager interface to Network
     added HTTPClientManager interface to Network
     added HttpRequest class to Network
+1.1.0:
+    fixed some problems with TCPClient
+    added HttpReply class to Network
+    added HTTPException class to Network
+    added SSL connection capabilities to TCPClient
+    HttpRequest is now mutable
+    HttpReply is now readable
+    CompactBitArray bit order fixed when loading from a byte[]
+    CompactBitArray byte order fixed when moving to a byte[]
+    added BEXL package (to replace Expression package)
+    
+    
+    
