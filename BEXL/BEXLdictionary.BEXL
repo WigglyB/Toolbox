@@ -1,0 +1,72 @@
+#Boolean EXpression Language is a data format designed for complex predicates and/or arithmatic#
+#comments are denoted as starting with a hashtag
+#order of operations is done parenthesis, then based on order of operations#
+
+#modifiers:
+
+#!n# #if n>0, !n is 0, if n<=0, !n is 1 (logical NOT)#
+
+#-(n)# #-(n) is 0-n (NEGATION)#
+
+#basics:#
+
+#a|b# #if a>0 or b>0 then a|b is 1, otherwise a|b is 0 (OR)#
+
+#a&b# #if a>0 and b>0 then a&b is 1, otherwise a&b is 0 (AND)#
+
+#a^b# #if exactly one of a and b is positive, a^b is 1, otherwise a^b is 0 (XOR)#
+
+#a+b# #a+b is the sum of a and b (ADDITION)#
+
+#a-b# #a-b is a minus b (SUBTRACTION)#
+
+#a*b# #a*b is the product of a and b (MULTIPLICATION)#
+
+#a/b# #a/b is a divided by b (DIVISION)#
+
+#a%b# #a%b is the remainder of a divided by b (MODULO)#
+
+#a=b# #if a and b are numerically equal, a=b is 1, otherwise a=b is 0 (EQUAL)#
+
+#a>b# #if a is greater than b, a>b is 1, otherwise a>b is 0 (GREATER THAN)#
+
+#a<b# #if a is less than b, a<b is 1, otherwise a<b is 0 (LESS THAN)#
+
+#list operations:#
+
+#|[a,b,c]# #if a, b, or c is positive then |[a,b,c] is 1, otherwise |[a,b,c] is 0 (OR)#
+
+#&[a,b,c]# #if a, b, and c are all positive then &[a,b,c] is 1, otherwise &[a,b,c] is 0 (AND)#
+
+#^[a,b,c]# #if only one of a, b, and c is positive then ^[a,b,c] is 1, otherwise ^[a,b,c] is 0 (XOR)#
+
+#+[a,b,c]# #+[a,b,c] is the sum of a, b, and c (SUM)#
+
+#*[a,b,c]# #*[a,b,c] is the product of a, b, and c (PRODUCT)#
+
+##cut %[a,b,c] =>(1=(+[a,b,c])%2) #%[a,b,c]# #if the sum of a, b, and c is odd, %[a,b,c] is 1, otherwise %[a,b,c] is 0 (MODULO/XOR)#
+
+#=[a,b,c]# #if a, b, and c are all equal, =[a,b,c] is 1, otherwise =[a,b,c] is 0 (EQUAL)#
+
+#>[a,b,c]# #>[a,b,c] is the greatest of a, b, and c (MAXIMUM)#
+
+#<[a,b,c]# #<[a,b,c] is the least of a, b, and c (MINIMUM)#
+
+#parameterized list operations:#
+
+#||n[a,b,c]# #if at least n out of a, b, or c is positive then ||n[a,b,c] is 1 otherwise ||n[a,b,c] is 0#
+
+#&&n[a,b,c]# #if at most n out of a, b, and c is <=0 then &&n[a,b,c] is 0 otherwise &&n[a,b,c] is 1# #to be cut? to be repurposed? i discourage use
+
+##cut ^^n[a,b,c] => (n=(+[a,b,c])) #^^n[a,b,c]# #if exactly n out of a, b, and c is positive then ^^n[a,b,c] is 1 otherwise ^^n[a,b,c] is 0#
+
+##cut ==n[a,b,c] => (=[n,a,b,c]) #==n[a,b,c]# #if all of a, b, and c is equal to n then ==n[a,b,c] is 1 otherwise ==n[a,b,c] is 0#
+
+#**n[a,b,c]# #**n[a,b,c] is the nth item in the list#
+
+#you can access variables and parameters with $var-name$#
+
+#unimplemented presently
+#you can call a function with @function-name;param1:param2@ or something
+
+

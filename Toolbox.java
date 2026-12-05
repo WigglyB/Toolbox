@@ -11,12 +11,14 @@ import java.io.OutputStream;
 import java.net.http.HttpRequest;
 import java.util.*;
 
+import toolbox.BEXL.BEXLCompiler;
+import toolbox.BEXL.BEXLInterpreter;
 import toolbox.Network.HTTPClientManager;
 import toolbox.Network.TCPClient;
 import toolbox.Network.TCPServer;
 
 public class Toolbox{
-    public static final String VERSION = "1.0.4";
+    public static final String VERSION = "1.0.5";
     @Override
     public String toString() {
         return VERSION;
@@ -39,7 +41,15 @@ public class Toolbox{
 
 
         System.out.println("running tests...");
-        
+        int[] code=BEXLCompiler.CompileAsInts("$x$+3");
+        System.out.println(Arrays.toString(code));
+        HashMap<String, Double> vars=new HashMap<>();
+        vars.put("x", 1d);
+        System.out.println(BEXLInterpreter.readAsDouble(code, vars));
+        vars.put("x", 2d);
+        System.out.println(BEXLInterpreter.readAsDouble(code, vars));
+        vars.put("x", 3d);
+        System.out.println(BEXLInterpreter.readAsDouble(code, vars));
         
     }
     
